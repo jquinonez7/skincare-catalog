@@ -1,31 +1,74 @@
 <!doctype html>
 <html>
   <head>
-    <title>LA TV Shows | Home</title>
-    <meta name="description" content="A Catalog of Shows Set in Los Angeles" />
+    <title>Latina Glow Guide</title>
+    <meta name="description" content="Discover Latina-owned beauty brands — search, filter, and explore skincare products by category and benefit" />
     <link rel="stylesheet" href="style.css" />
-    <script type="text/javascript" src="scripts.js"></script>
   </head>
 
   <body>
+
+    <!-- Header -->
     <header class="main-header">
-      <h1 class="title">LA TV Shows</h1>
+      <h1 class="title">Latina Glow Guide</h1>
     </header>
-    <div id="card-container"></div>
-    <div class="card" style="display: none">
-      <div class="card-content">
-        <h2>TV Show Title</h2>
-        <img src="" alt="TV Show Poster" />
-        <ul>
-          <li>Bullet Point 1</li>
-          <li>Bullet Point 2</li>
-          <li>Bullet Point 3</li>
-        </ul>
+
+    <!-- Page layout: sidebar left, cards right -->
+    <div id="page-layout">
+
+      <!-- LEFT SIDEBAR: search, filters, checkboxes -->
+      <div id="controls">
+
+        <!-- Search bar -->
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search by name, brand, or founder..."
+          oninput="searchProducts()"
+        />
+
+        <!-- Filter by category dropdown -->
+        <label for="category-filter">Filter by Category:</label>
+        <select id="category-filter" onchange="filterByCategory()">
+          <option value="All">All Categories</option>
+          <option value="Face Cleanser">Face Cleanser</option>
+          <option value="Toner">Toner</option>
+          <option value="Serum">Serum</option>
+          <option value="Day Moisturizer">Day Moisturizer</option>
+          <option value="Night Moisturizer">Night Moisturizer</option>
+          <option value="General Moisturizer">General Moisturizer</option>
+          <option value="Exfoliator">Exfoliator</option>
+          <option value="Face Mask">Face Mask</option>
+          <option value="Eye Moisturizer">Eye Moisturizer</option>
+          <option value="Facial Treatment">Facial Treatment</option>
+        </select>
+
+        <!-- Filter by benefit checkboxes -->
+        <div id="benefit-filters">
+          <label for="category-filter">Benefits:</label>
+          <label class="cb-antiaging"><input type="checkbox" value="Anti-Aging" onchange="filterByBenefit()"> Anti-Aging</label>
+          <label class="cb-brightening"><input type="checkbox" value="Brightening" onchange="filterByBenefit()"> Brightening</label>
+          <label class="cb-oily"><input type="checkbox" value="Good For Oily Skin" onchange="filterByBenefit()"> Good For Oily Skin</label>
+          <label class="cb-pores"><input type="checkbox" value="Reduces Large Pores" onchange="filterByBenefit()"> Reduces Large Pores</label>
+          <label class="cb-irritation"><input type="checkbox" value="Reduces Irritation" onchange="filterByBenefit()"> Reduces Irritation</label>
+          <label class="cb-redness"><input type="checkbox" value="Redness Reducing" onchange="filterByBenefit()"> Redness Reducing</label>
+          <label class="cb-acne"><input type="checkbox" value="Acne Fighting" onchange="filterByBenefit()"> Acne Fighting</label>
+        </div>
+
       </div>
+
+      <!-- Card grid — JS fills this in -->
+      <div id="card-container"></div>
+
     </div>
-    <div class="footer">
-      <button onclick="quoteAlert()">Get A Quote!</button>
-      <button onclick="removeLastCard()">Remove A Card!</button>
-    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Celebrating Latina-owned beauty brands 🌸</p>
+    </footer>
+
+    <!-- Script at bottom so HTML loads before JS runs -->
+    <script src="scripts.js"></script>
+
   </body>
 </html>
