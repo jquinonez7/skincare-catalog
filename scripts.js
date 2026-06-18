@@ -616,7 +616,6 @@ function showCards() {
     list = list.filter(product => product.category === selected);
   }
  
-
   // SEARCH FILTER 
   // .value.toLowerCase() grabs the search input and makes it lowercase for case-insensitive matching
   const query = document.getElementById("search-input").value.toLowerCase();
@@ -630,8 +629,21 @@ function showCards() {
       product.brand.toLowerCase().includes(query) ||
       product.founder.toLowerCase().includes(query)
     );
+
+    console.log(list);
   }
+
+  // REVERSE SEARCH FILTER 
+  const reverseQuery = document.getElementById("reverse-search").value.toLowerCase();
  
+  if (reverseQuery !== "") {
+    list = list.filter(product =>
+      !product.name.toLowerCase().includes(reverseQuery) &&
+      !product.brand.toLowerCase().includes(reverseQuery) &&
+      !product.founder.toLowerCase().includes(reverseQuery)
+    );
+    console.log(list);
+  }
 
   // BENEFIT FILTER
   // querySelectorAll grabs every checkbox inside the benefit-filters division
@@ -695,12 +707,14 @@ function showCards() {
   if (list.length === 0) {
     cardContainer.innerHTML = "No products found.";
   }
+
 }
 
 // called every time the user types in the search box
 function searchProducts() {
   showCards();
 }
+
 // called every time the user picks a category from the dropdown
 function filterByCategory() {
   showCards();
