@@ -20,10 +20,20 @@
       <div id="controls">
 
         <!-- Search bar -->
+        <label for="search-input">Search</label>
         <input
           id="search-input"
           type="text"
           placeholder="Search by name, brand, or founder..."
+          oninput="searchProducts()"
+        />
+
+        <!-- Reverse Search bar -->
+        <label for="reverse-search">Reverse Search</label>
+        <input
+          id="reverse-search"
+          type="text"
+          placeholder="Filter out by name, brand, or founder..."
           oninput="searchProducts()"
         />
 
